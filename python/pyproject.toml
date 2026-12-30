@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pytinyasr"
+version = "0.1.0"
+description = "Python bindings for tinyasr: on-device speech recognition, live or from a recording, in 75 languages"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+keywords = ["speech-to-text", "asr", "speech-recognition", "transcription", "streaming", "offline"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: Free Threading",
+    "Programming Language :: Rust",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/dkaraush/tinyasr"
+
+[dependency-groups]
+dev = ["pytest>=8", "mypy>=1.14", "ruff>=0.9", "numpy", "build"]
+
+[tool.hatch.build.hooks.custom]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pytinyasr"]
+artifacts = ["src/pytinyasr/*.so", "src/pytinyasr/*.dylib", "src/pytinyasr/*.dll"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "tools", "hatch_build.py"]
+
+# the engine's source goes along, so a wheel can be built from the sdist alone
+[tool.hatch.build.targets.sdist.force-include]
+"../Cargo.toml" = "native/Cargo.toml"
+"../LICENSE" = "native/LICENSE"
+"../README.md" = "native/README.md"
+"../include" = "native/include"
+"../src" = "native/src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = ["error"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "S", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]

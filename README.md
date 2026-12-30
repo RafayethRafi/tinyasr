@@ -27,6 +27,14 @@ cargo build --release --features c-api
 # include headers are at include/tinyasr.h and include/tinylid.h (language identification)
 ```
 
+### Python
+
+```bash
+pip install ./python
+```
+
+Recordings, live audio and language identification, with no other packages needed: see [python/README.md](python/README.md).
+
 ### Models
 
 **Full Benchmark**: https://dkaraush.github.io/tinyasr/benchmark.html

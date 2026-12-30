@@ -1,0 +1,7 @@
+# the engine, built into the package by hatch_build.py
+src/pytinyasr/*.so
+src/pytinyasr/*.dylib
+src/pytinyasr/*.dll
+dist/
+.venv/
+__pycache__/
